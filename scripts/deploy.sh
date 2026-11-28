@@ -26,13 +26,13 @@ echo "deploy: ${TARGET} of ${BRANCH}@${SHA:0:7} to Pages project ${PROJECT}"
 
 build() {
   cd "$ROOT"
-  pnpm install --frozen-lockfile
-  pnpm run build
+  bun install --frozen-lockfile
+  bun run build
 }
 
 publish() {
   cd "$ROOT"
-  pnpm dlx wrangler@4.59.2 pages deploy dist --project-name "$PROJECT" --branch "$BRANCH" \
+  bunx wrangler@4.59.2 pages deploy dist --project-name "$PROJECT" --branch "$BRANCH" \
     --commit-hash "$SHA" --commit-message "${TARGET} ${BRANCH}@${SHA:0:7}" --commit-dirty=false
 }
 
